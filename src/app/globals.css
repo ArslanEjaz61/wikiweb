@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #041c25;
+  --color-navy-900: #072a36;
+  --color-navy-800: #0b3a4a;
+  --color-navy-700: #10495c;
+  --color-brand-600: #0784a8;
+  --color-brand-500: #0b97c0;
+  --color-brand-400: #2bb3d9;
+  --color-brand-100: #d7f0f8;
+  --color-brand-50: #eef8fc;
+  --color-ink: #0f2530;
+  --color-muted: #4b6470;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(7 42 54 / 0.06), 0 8px 24px -12px rgb(7 42 54 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(7 42 54 / 0.06), 0 24px 48px -20px rgb(7 42 54 / 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-navy-900);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-400);
+  outline-offset: 2px;
+}
+
+.bg-blueprint {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-blueprint-light {
+  background-image:
+    linear-gradient(rgb(7 132 168 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(7 132 168 / 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
