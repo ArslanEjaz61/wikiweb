@@ -48,7 +48,22 @@ npm run dev                                                  # http://localhost:
 
 Text, prices, services and contact details live in [`src/content/site.ts`](src/content/site.ts). Portfolio items and homepage stats are managed from the admin panel. The site falls back to the built-in samples when the database is empty.
 
-## Deployment (e.g. Hostinger VPS / Node.js hosting)
+## Deployment — Ubuntu VPS (current: AWS EC2)
+
+Layout on the server: app in `/srv/pearson/app` (runs as system user `pearson`), private files in
+`/srv/pearson/storage`, local PostgreSQL database `pearson_estimating`, systemd unit `pearson`
+([deploy/pearson.service](deploy/pearson.service)) on `127.0.0.1:3000`, Nginx in front
+([deploy/nginx.conf](deploy/nginx.conf)). Secrets live only in `/srv/pearson/app/.env.local`.
+
+- **Redeploy:** `SSH_KEY=… SSH_HOST=ubuntu@<ip> ./deploy/deploy.sh` — builds locally (the server
+  has 1 GB RAM), uploads, installs production deps, migrates and restarts.
+- **Logs / status:** `sudo journalctl -u pearson -f`, `systemctl status pearson nginx postgresql`.
+- **Domain + HTTPS:** point the domain's A record to the server, set `server_name` in the Nginx
+  config, then `sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx -d <domain>`.
+  The admin session cookie becomes `Secure` automatically once requests arrive over HTTPS.
+- Ports 80 and 443 must be open in the cloud firewall (AWS Security Group).
+
+## Deployment — generic Node.js hosting
 
 1. Node.js 20+ and PostgreSQL 13+.
 2. Set `DATABASE_URL` (and optionally `STORAGE_DIR`) in the environment.

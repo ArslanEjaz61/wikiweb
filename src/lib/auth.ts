@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { getDb } from "./db";
@@ -20,9 +20,12 @@ export async function createSession(userId: string) {
   await sql`insert into admin_sessions (token_hash, user_id, expires_at) values (${hashToken(token)}, ${userId}, ${expires})`;
   await sql`delete from admin_sessions where expires_at < now()`;
 
+  // Secure in production, except when a reverse proxy reports the request came over plain HTTP
+  // (e.g. a fresh server before its TLS certificate is issued) — browsers drop Secure cookies there.
+  const forwardedProto = (await headers()).get("x-forwarded-proto")?.split(",")[0]?.trim();
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV === "production" && forwardedProto !== "http",
     sameSite: "lax",
     path: "/",
     expires,
