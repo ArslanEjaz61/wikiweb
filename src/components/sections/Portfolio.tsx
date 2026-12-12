@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Download, FileSpreadsheet, FileText, Send } from "lucide-react";
-import { portfolio, type PortfolioItem } from "@/content/site";
+import type { PortfolioItem } from "@/content/site";
+import { getPublicPortfolio } from "@/lib/content";
 import { Container, SectionHeading } from "@/components/ui";
 
 function PortfolioCard({ item }: { item: PortfolioItem }) {
@@ -48,7 +49,6 @@ function PortfolioCard({ item }: { item: PortfolioItem }) {
         {item.file ? (
           <a
             href={href}
-            download
             className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-navy-900"
           >
             <Download className="h-4 w-4" aria-hidden /> Download {item.kind}
@@ -65,8 +65,9 @@ function PortfolioCard({ item }: { item: PortfolioItem }) {
   );
 }
 
-export function Portfolio({ limit }: { limit?: number }) {
-  const items = limit ? portfolio.slice(0, limit) : portfolio;
+export async function Portfolio({ limit }: { limit?: number }) {
+  const all = await getPublicPortfolio();
+  const items = limit ? all.slice(0, limit) : all;
   return (
     <section className="py-20 sm:py-24" aria-labelledby="portfolio-title">
       <Container>
@@ -85,7 +86,7 @@ export function Portfolio({ limit }: { limit?: number }) {
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <PortfolioCard key={item.title} item={item} />
+            <PortfolioCard key={item.file ?? item.title} item={item} />
           ))}
         </div>
       </Container>

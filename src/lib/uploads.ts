@@ -3,13 +3,12 @@ import { randomUUID } from "node:crypto";
 import { mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { UPLOAD_RULES } from "./quote-schema";
+import { STORAGE_DIR } from "./storage";
 
 export type StoredFile = { originalName: string; storedName: string; size: number; ext: string };
 
 /** Uploads live outside /public so they are never directly downloadable. */
-export const UPLOAD_DIR = path.resolve(
-  /*turbopackIgnore: true*/ process.env.UPLOAD_DIR ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "storage", "uploads"),
-);
+export const UPLOAD_DIR = path.join(STORAGE_DIR, "uploads");
 
 function extOf(name: string) {
   return (name.toLowerCase().match(/\.[a-z0-9]+$/)?.[0] ?? "") as string;

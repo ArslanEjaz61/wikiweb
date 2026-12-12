@@ -1,58 +1,59 @@
-# Pearson Estimating — Website
+# Pearson Estimating — Website & Admin Panel
 
-Marketing site and quote-request system for Pearson Estimating, built with Next.js 16 (App Router), Tailwind CSS v4 and PostgreSQL.
+Marketing site, quote-request system and admin panel for Pearson Estimating. Built with Next.js 16 (App Router, Cache Components), Tailwind CSS v4 and PostgreSQL.
 
-## Pages
+## Public website
 
 | Route | Content |
 | --- | --- |
 | `/` | Hero, stats, process, trades, pricing, brands, portfolio, about, contact |
-| `/services` | Service list + process |
-| `/trades` | All 16 CSI divisions |
-| `/pricing` | Pricing plans |
-| `/portfolio` | Sample PDF markups and Excel estimates |
-| `/about` | Company info |
+| `/services` `/trades` `/pricing` `/portfolio` `/about` | Dedicated pages |
 | `/contact` | Quote request form with plan upload |
-| `POST /api/quote` | Saves a quote request to PostgreSQL and stores uploaded plans on disk |
+| `POST /api/quote` | Saves a quote request and its uploaded plans |
+| `/files/portfolio/:id/pdf\|xlsx` | Public download of a published portfolio sample |
+
+## Admin panel — `/admin`
+
+| Section | What it does |
+| --- | --- |
+| **Dashboard** | Open requests, requests this month, quoted pipeline value, win rate, urgent alerts, recent requests |
+| **Quote Requests** | Filter by status, search, see client and project details, download uploaded plans, set status (New → Reviewing → Quoted → Won/Lost/Archived), quoted amount and internal notes, email/call/WhatsApp the client |
+| **Portfolio & Samples** | Upload a PDF markup + Excel estimate per project, edit, replace files, publish/hide, order, delete. Changes appear on the website immediately. |
+| **Site Settings** | Edit the four homepage statistics |
+| **Account & Admins** | Change password, add other admin users |
+
+Security: scrypt password hashing, DB-backed sessions in httpOnly cookies, every page, action and file download re-checks the session, login rate limiting, file type and signature validation, and private file storage outside `public/`.
 
 ## Local setup
 
 ```bash
 npm install
-cp .env.example .env.local      # then set DATABASE_URL
-createdb pearson_estimating      # or create it in pgAdmin
-npm run db:migrate               # creates the tables
-npm run dev                      # http://localhost:3000
+cp .env.example .env.local                                   # set DATABASE_URL
+npm run db:migrate                                           # create tables
+npm run admin:create -- you@example.com "Your Name"          # prompts for a password
+npm run dev                                                  # http://localhost:3000
 ```
-
-## Editing content
-
-All text, prices, stats, contact details and portfolio items are in [`src/content/site.ts`](src/content/site.ts).
-
-- **Stats** (`stats`): replace the placeholder figures with real numbers.
-- **Portfolio downloads**: put files in `public/samples/` and set `file: "/samples/<name>.pdf"` on the matching item. Without a file, the card shows a "Request this sample" link.
-
-## Quote requests
-
-Submitted requests are stored in the `quote_requests` table, and their files in `quote_files`. The uploaded files themselves are saved under `storage/uploads/<quote-id>/` (outside `public/`, so they can't be downloaded from the web).
-
-```sql
-select created_at, name, email, trade, plan from quote_requests order by created_at desc;
-```
-
-Upload rules: up to 5 files, 25 MB each (80 MB total). Accepted types: PDF, DWG, DXF, ZIP, PNG and JPG, checked by extension and by file signature. The endpoint is rate-limited to 5 requests per IP every 10 minutes.
 
 ## Scripts
 
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Development server |
-| `npm run build` | Production build (standalone output) |
-| `npm start` | Run the production build |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript check |
-| `npm run db:migrate` | Apply `db/schema.sql` |
+| `npm run build` / `npm start` | Production build / server |
+| `npm run lint` / `npm run typecheck` | ESLint / TypeScript |
+| `npm run db:migrate` | Apply `db/schema.sql` (safe to re-run) |
+| `npm run admin:create -- <email> "<name>"` | Create an admin, or reset an existing admin's password |
 
-## Deployment
+## Content in code
 
-`next.config.ts` uses `output: "standalone"`, so the build runs on any Node.js 20+ host, such as a Hostinger VPS or Node.js hosting. Set `DATABASE_URL` (and optionally `UPLOAD_DIR`) in the host's environment, run `npm run db:migrate` once, then `npm run build && npm start`.
+Text, prices, services and contact details live in [`src/content/site.ts`](src/content/site.ts). Portfolio items and homepage stats are managed from the admin panel. The site falls back to the built-in samples when the database is empty.
+
+## Deployment (e.g. Hostinger VPS / Node.js hosting)
+
+1. Node.js 20+ and PostgreSQL 13+.
+2. Set `DATABASE_URL` (and optionally `STORAGE_DIR`) in the environment.
+3. `npm ci && npm run db:migrate && npm run build`
+4. `npm run admin:create -- <email> "<name>"`
+5. `npm start` (keep it running with PM2 or the host's Node app manager), behind HTTPS.
+
+`STORAGE_DIR` (default `./storage`) holds customer uploads and portfolio files. It must be on persistent disk and backed up along with the database.

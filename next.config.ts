@@ -16,7 +16,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  output: "standalone",
+  experimental: {
+    serverActions: {
+      // Admin portfolio uploads: one PDF + one Excel file, up to 25 MB each.
+      bodySizeLimit: "55mb",
+    },
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

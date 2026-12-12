@@ -1,7 +1,9 @@
 import { ButtonLink, Container } from "@/components/ui";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <section className="bg-blueprint-light py-28">
       <Container className="text-center">
         <p className="font-display text-7xl font-extrabold text-brand-500">404</p>
@@ -15,5 +17,6 @@ export default function NotFound() {
         </div>
       </Container>
     </section>
+    </SiteChrome>
   );
 }
