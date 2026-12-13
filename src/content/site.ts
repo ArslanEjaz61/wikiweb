@@ -20,8 +20,8 @@ export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Our Services" },
   { href: "/trades", label: "Our Trades" },
-  { href: "/pricing", label: "Pricing Plans" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/pricing", label: "Pricing Plans" },
   { href: "/contact", label: "Contact Us" },
   { href: "/about", label: "About Us" },
 ] as const;
