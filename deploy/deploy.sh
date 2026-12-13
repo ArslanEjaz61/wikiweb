@@ -25,5 +25,5 @@ sudo rm -rf /srv/pearson/app/node_modules/@next/swc-linux-x64-musl \
   /srv/pearson/app/node_modules/@img/sharp-wasm32
 sudo systemctl restart pearson
 sleep 4
-curl -fsS -o /dev/null -w "health %{http_code}\n" http://127.0.0.1/
+curl -fsS -o /dev/null -w "health %{http_code}\n" http://127.0.0.1:3000/
 EOF

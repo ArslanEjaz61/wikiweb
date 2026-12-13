@@ -10,18 +10,18 @@ function PortfolioCard({ item }: { item: PortfolioItem }) {
   const href = item.file ?? `/contact?sample=${encodeURIComponent(item.title)}#quote`;
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-brand-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
-      <span className={`absolute inset-y-6 left-0 w-1 rounded-r ${isPdf ? "bg-red-500" : "bg-emerald-500"}`} aria-hidden />
-      <div className="flex items-start justify-between gap-4">
+    <article className="group relative flex flex-col rounded-xl border border-brand-100 bg-white p-4 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+      <span className={`absolute inset-y-4 left-0 w-1 rounded-r ${isPdf ? "bg-red-500" : "bg-emerald-500"}`} aria-hidden />
+      <div className="flex items-start justify-between gap-3">
         <span
-          className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${
+          className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${
             isPdf ? "bg-red-50 text-red-600" : "bg-emerald-50 text-emerald-600"
           }`}
         >
-          <Icon className="h-6 w-6" aria-hidden />
+          <Icon className="h-4.5 w-4.5" aria-hidden />
         </span>
         <span
-          className={`rounded-md px-2 py-1 text-[11px] font-bold tracking-wider ${
+          className={`rounded px-1.5 py-0.5 text-[10px] font-bold tracking-wider ${
             isPdf ? "bg-red-600 text-white" : "bg-emerald-600 text-white"
           }`}
         >
@@ -29,8 +29,8 @@ function PortfolioCard({ item }: { item: PortfolioItem }) {
         </span>
       </div>
 
-      <h3 className="mt-5 font-display text-base font-bold leading-snug text-navy-900">{item.title}</h3>
-      <dl className="mt-4 space-y-1.5 text-sm">
+      <h3 className="mt-3 font-display text-sm font-bold leading-snug text-navy-900">{item.title}</h3>
+      <dl className="mt-2.5 space-y-1 text-xs leading-relaxed">
         <div>
           <dt className="inline font-semibold text-navy-900">Project: </dt>
           <dd className="inline text-muted">{item.project}</dd>
@@ -45,18 +45,18 @@ function PortfolioCard({ item }: { item: PortfolioItem }) {
         </div>
       </dl>
 
-      <div className="mt-auto pt-6">
+      <div className="mt-auto pt-4">
         {item.file ? (
           <a
             href={href}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-navy-900"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-navy-900"
           >
-            <Download className="h-4 w-4" aria-hidden /> Download {item.kind}
+            <Download className="h-3.5 w-3.5" aria-hidden /> Download {item.kind}
             <span className="sr-only"> — {item.title}</span>
           </a>
         ) : (
-          <Link href={href} className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-navy-900">
-            <Send className="h-4 w-4" aria-hidden /> Request this sample
+          <Link href={href} className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-navy-900">
+            <Send className="h-3.5 w-3.5" aria-hidden /> Request this sample
             <span className="sr-only"> — {item.title}</span>
           </Link>
         )}
@@ -84,7 +84,7 @@ export async function Portfolio({ limit }: { limit?: number }) {
             </Link>
           )}
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((item) => (
             <PortfolioCard key={item.file ?? item.title} item={item} />
           ))}
