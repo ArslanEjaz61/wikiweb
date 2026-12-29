@@ -16,13 +16,19 @@ set -euo pipefail
 sudo rm -rf /srv/pearson/app/.next
 sudo tar -xzf /tmp/pearson.tgz -C /srv/pearson/app && rm -f /tmp/pearson.tgz
 sudo chown -R pearson:pearson /srv/pearson/app
-sudo -u pearson -H bash -c 'cd /srv/pearson/app && npm ci --omit=dev --no-audit --no-fund --loglevel=error && npm run -s db:migrate'
-# The server is glibc x64: drop the musl/wasm binaries npm installs alongside (~130 MB).
-sudo rm -rf /srv/pearson/app/node_modules/@next/swc-linux-x64-musl \
-  /srv/pearson/app/node_modules/@next/safe-image-optimization-linux-x64-musl \
-  /srv/pearson/app/node_modules/@img/sharp-libvips-linuxmusl-x64 \
-  /srv/pearson/app/node_modules/@img/sharp-linuxmusl-x64 \
-  /srv/pearson/app/node_modules/@img/sharp-wasm32
+# The disk is small: skip optional platform binaries (gnu + musl + wasm ~ 300 MB), then add only
+# the linux-x64 glibc ones (versions read from package-lock.json) one at a time.
+A=/srv/pearson/app
+sudo -u pearson -H bash -c "cd $A && npm ci --omit=dev --omit=optional --no-audit --no-fund --loglevel=error && npm cache clean --force 2>/dev/null"
+for pkg in sharp @img/colour detect-libc @img/sharp-libvips-linux-x64 @img/sharp-linux-x64 \
+           @next/safe-image-optimization-linux-x64-gnu @next/swc-linux-x64-gnu sharp/node_modules/semver; do
+  [ -d "$A/node_modules/$pkg" ] && continue
+  ver=$(sudo -u pearson node -p "(require('$A/package-lock.json').packages['node_modules/$pkg']||{}).version||''")
+  [ -n "$ver" ] || continue
+  name=${pkg##*node_modules/}
+  sudo -u pearson -H bash -c "cd /tmp && f=\$(npm pack $name@$ver --silent | tail -1) && mkdir -p $A/node_modules/$pkg && tar -xzf \$f -C $A/node_modules/$pkg --strip-components=1 && rm -f \$f && npm cache clean --force 2>/dev/null"
+done
+sudo -u pearson -H bash -c "cd $A && npm run -s db:migrate"
 sudo systemctl restart pearson
 sleep 4
 curl -fsS -o /dev/null -w "health %{http_code}\n" http://127.0.0.1:3000/
