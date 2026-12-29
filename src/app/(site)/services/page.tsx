@@ -31,7 +31,7 @@ export default function ServicesPage() {
                   key={s.title}
                   className="group rounded-2xl border border-brand-100 bg-white p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-brand-400 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-brand-400 transition-colors group-hover:bg-brand-500 group-hover:text-navy-900">
                     <Icon className="h-6 w-6" aria-hidden />
                   </span>
                   <h2 className="mt-6 font-display text-lg font-bold text-navy-900">{s.title}</h2>

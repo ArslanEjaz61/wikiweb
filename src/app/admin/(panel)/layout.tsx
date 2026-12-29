@@ -17,7 +17,7 @@ async function NewCount() {
   const n = await getNewQuoteCount();
   if (!n) return null;
   return (
-    <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-white" aria-label={`${n} new`}>
+    <span className="rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-bold text-navy-900" aria-label={`${n} new`}>
       {n}
     </span>
   );

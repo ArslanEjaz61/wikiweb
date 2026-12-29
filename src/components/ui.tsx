@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from "react";
 type Variant = "primary" | "dark" | "outline" | "outline-light" | "ghost-light";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-500 shadow-sm shadow-brand-600/30",
+  primary: "bg-brand-500 text-navy-900 hover:bg-brand-400 shadow-sm shadow-brand-500/30",
   dark: "bg-navy-900 text-white hover:bg-navy-800",
   outline: "border border-navy-900/20 bg-white text-navy-900 hover:border-navy-900 hover:bg-brand-50",
   "outline-light": "border border-white/30 text-white hover:bg-white/10 hover:border-white/60",
@@ -65,7 +65,7 @@ export function SectionHeading({
       )}
       <h2
         id={id}
-        className={`font-display text-3xl font-bold tracking-tight sm:text-4xl ${dark ? "text-white" : "text-navy-900"}`}
+        className={`font-display text-3xl font-bold tracking-normal sm:text-4xl ${dark ? "text-white" : "text-navy-900"}`}
       >
         {title}
       </h2>
@@ -86,7 +86,7 @@ export function PageHero({ eyebrow, title, intro }: { eyebrow: string; title: st
       />
       <Container className="relative py-16 sm:py-20">
         <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-400">{eyebrow}</p>
-        <h1 className="max-w-3xl font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">{title}</h1>
+        <h1 className="max-w-3xl font-display text-4xl font-bold tracking-normal text-white sm:text-5xl">{title}</h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">{intro}</p>
       </Container>
     </section>

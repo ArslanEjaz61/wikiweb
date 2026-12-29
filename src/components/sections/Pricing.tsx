@@ -28,7 +28,7 @@ export function Pricing() {
                 }`}
               >
                 {dark && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-4 py-1 text-xs font-bold uppercase tracking-wider text-white shadow">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-4 py-1 text-xs font-bold uppercase tracking-wider text-navy-900 shadow">
                     Best Value
                   </span>
                 )}
@@ -77,8 +77,8 @@ export function Pricing() {
                   <ul className="mt-4 space-y-2.5">
                     {plan.features.map((f) => (
                       <li key={f} className={`flex gap-2.5 text-sm ${dark ? "text-white/85" : "text-ink"}`}>
-                        <span className={`mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded ${dark ? "bg-brand-500" : "bg-brand-600"}`}>
-                          <Check className="h-3 w-3 text-white" strokeWidth={3} aria-hidden />
+                        <span className={`mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded ${dark ? "bg-brand-500" : "bg-navy-900"}`}>
+                          <Check className={`h-3 w-3 ${dark ? "text-navy-900" : "text-brand-400"}`} strokeWidth={3} aria-hidden />
                         </span>
                         {f}
                       </li>

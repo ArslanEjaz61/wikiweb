@@ -33,8 +33,8 @@ export default function LoginPage() {
         <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-brand-500/25 blur-3xl" aria-hidden />
         <div className="relative flex h-full flex-col justify-between p-12">
           <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-brand-400 to-brand-600" aria-hidden>
-              <svg viewBox="0 0 24 24" className="h-5 w-5 text-white" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <span className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-brand-400 to-brand-500" aria-hidden>
+              <svg viewBox="0 0 24 24" className="h-5 w-5 text-navy-900" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M4 20V4h9a5 5 0 0 1 0 10H8" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M4 20h16" strokeLinecap="round" />
               </svg>

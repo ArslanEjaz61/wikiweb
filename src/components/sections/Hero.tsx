@@ -20,10 +20,10 @@ export function Hero() {
           </p>
           <h1
             id="hero-title"
-            className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]"
+            className="font-display text-4xl font-bold leading-[1.15] tracking-normal text-white sm:text-5xl lg:text-[3.4rem]"
           >
             Win More Commercial & Residential Bids with{" "}
-            <span className="bg-gradient-to-r from-brand-400 to-cyan-200 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-brand-400 to-amber-200 bg-clip-text text-transparent">
               Audit-Verified Takeoffs
             </span>
           </h1>

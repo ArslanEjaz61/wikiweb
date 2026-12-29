@@ -1,23 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy-950: #041c25;
-  --color-navy-900: #072a36;
-  --color-navy-800: #0b3a4a;
-  --color-navy-700: #10495c;
-  --color-brand-600: #0784a8;
-  --color-brand-500: #0b97c0;
-  --color-brand-400: #2bb3d9;
-  --color-brand-100: #d7f0f8;
-  --color-brand-50: #eef8fc;
-  --color-ink: #0f2530;
-  --color-muted: #4b6470;
+  /* Brand palette: deep navy blue + gold (from the approved social-media graphic) */
+  --color-navy-950: #061b35;
+  --color-navy-900: #0a2c52;
+  --color-navy-800: #0e3a68;
+  --color-navy-700: #15497f;
+  /* "brand" = gold accent. 400/500 for fills and text on navy; 600/700 for text on white. */
+  --color-brand-700: #7a5300;
+  --color-brand-600: #9a6a00;
+  --color-brand-500: #f5b921;
+  --color-brand-400: #fcc73d;
+  --color-brand-100: #fdecbf;
+  --color-brand-50: #fff8e6;
+  --color-ink: #0c2343;
+  --color-muted: #4e5f77;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(7 42 54 / 0.06), 0 8px 24px -12px rgb(7 42 54 / 0.18);
-  --shadow-lift: 0 2px 4px rgb(7 42 54 / 0.06), 0 24px 48px -20px rgb(7 42 54 / 0.35);
+  --shadow-card: 0 1px 2px rgb(10 44 82 / 0.06), 0 8px 24px -12px rgb(10 44 82 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(10 44 82 / 0.06), 0 24px 48px -20px rgb(10 44 82 / 0.35);
 }
 
 html {
@@ -49,8 +52,8 @@ body {
 
 .bg-blueprint-light {
   background-image:
-    linear-gradient(rgb(7 132 168 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(7 132 168 / 0.07) 1px, transparent 1px);
+    linear-gradient(rgb(10 44 82 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(10 44 82 / 0.06) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 

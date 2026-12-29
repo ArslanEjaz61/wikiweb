@@ -23,7 +23,7 @@ export function Process() {
                 className="group relative rounded-2xl border border-brand-100 bg-white p-6 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-brand-400 transition-colors group-hover:bg-brand-600 group-hover:text-white">
+                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-navy-900 text-brand-400 transition-colors group-hover:bg-brand-500 group-hover:text-navy-900">
                     <Icon className="h-6 w-6" aria-hidden />
                   </span>
                   <span className="font-display text-4xl font-extrabold text-brand-100" aria-hidden>
